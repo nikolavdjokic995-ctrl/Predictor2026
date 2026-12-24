@@ -1,0 +1,37 @@
+{
+ "version": "envelope_v1",
+ "method": "Empirical conformal band (MDR-VER52): z_k=(obs_k-p_k)/g_k, g_k = expected gains + losses of class k over the horizon (g>=1)",
+ "calibration": {
+  "folds": 30,
+  "class_checks": 213,
+  "horizon_years": 6,
+  "data": "GLC_FCS30D annual series, 100 m, 6 river basins (Serbia and neighbouring region), hindcast 2006-2022",
+  "independent_coverage_90": 0.84,
+  "min_class_cells": 100
+ },
+ "class_z": {
+  "0.90": [
+   -1.0463760267542526,
+   1.125909135843255
+  ],
+  "0.50": [
+   -0.30194835687629795,
+   0.4133195654050679
+  ]
+ },
+ "total_change_rel": {
+  "0.90": [
+   -0.4944060916890874,
+   0.9973309987560628
+  ],
+  "0.50": [
+   -0.18892248161395467,
+   0.2182243855015308
+  ]
+ },
+ "limits": [
+  "Calibrated for a 6-year horizon; for other horizons the band is an extrapolation.",
+  "For classes with small expected turnover (g < 10 cells) the band may be too narrow.",
+  "The band does not include errors of the input maps or changes in the drivers of change after the origin year."
+ ]
+}

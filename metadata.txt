@@ -1,14 +1,19 @@
 [general]
 name=Predictor2026
-qgisMinimumVersion=3.0
-description=Transparent hybrid land use change plugin for QGIS with editable transitions, scenario management, and RF-based suitability modeling.
-version=10.7
+qgisMinimumVersion=3.28
+qgisMaximumVersion=4.99
+description=Land-use and land-cover change prediction with a built-in model check: CTMC quantities with predictors, random-forest location, LP allocation and empirical uncertainty bands.
+version=2.0
 author=Nikola V. Djokic
 email=nikolavdjokic995@gmail.com
-about=Predictor2026 is a scenario-oriented hybrid LULC modeling plugin integrating CA-Markov and Random Forest methods with spatial neighborhood allocation and validation tools.
+about=Predictor2026 projects land-use / land-cover change from a series of historical maps (equal or unequal time gaps) and reports how far the projection can be trusted. Quantities come from a continuous-time Markov chain whose exit rates depend on the user's predictors (softplus proportional-intensity model), locations from a conditional random forest, and a linear program allocates the change. A built-in rolling-origin check compares the model with three null models (no change, random location, distance) using Figure of Merit, change AUC, quantity disagreement and the predicted/observed change ratio, plus overall accuracy, kappa and Kappa Simulation for comparison with other studies. Every projection carries empirical 50% and 90% uncertainty bands for class areas; an optional sensitivity analysis leaves out one predictor or one calibration map at a time. Version 2.0 is a complete rewrite of the earlier CA-Markov plugin (versions 1.0.0 and 10.7); old projects cannot be opened.<br>Dependencies: all computation runs outside QGIS Python in a validated Python 3.13 runtime. On Windows it is installed once from tab 1 Setup (Download runtime, about 98 MB, checked against its SHA-256, no administrator rights) or comes with the full offline package on GitHub/Zenodo. On Linux and macOS create a Python 3.13 environment from runtime/requirements-m14-sk191.txt and select it in Setup.
+homepage=https://github.com/nikolavdjokic995-ctrl/Predictor2026
+repository=https://github.com/nikolavdjokic995-ctrl/Predictor2026
+tracker=https://github.com/nikolavdjokic995-ctrl/Predictor2026/issues
 category=Analysis
 icon=icon.png
 experimental=False
 deprecated=False
-hasProcessingProvider=False
-tags=lulc,landuse,landcover,ca-markov,randomforest,spatialmodeling,qgis
+hasProcessingProvider=no
+tags=land use,land cover,lulc,land change,markov chain,random forest,prediction,simulation,validation,uncertainty
+changelog=2.0: final release of the new Predictor2026 (complete rewrite of 1.0.0/10.7). Continuous-time Markov chain with predictors for the amount of change, conditional random forest for its location, LP allocation, built-in model check with null models and common accuracy measures, empirical uncertainty bands, sensitivity analysis, additional outputs (class areas, transition matrices, from-to change maps, run configuration with SHA-256 of all inputs). On Windows the validated portable runtime is installed once from Setup (the QGIS repository package contains no binaries). Methodology unchanged since 1.5.

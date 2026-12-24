@@ -1,0 +1,9 @@
+{
+  "title": "Predictor2026: land-use and land-cover change prediction with a built-in model check",
+  "upload_type": "software",
+  "version": "2.0",
+  "creators": [{"name": "Djokic, Nikola V."}],
+  "description": "Predictor2026 projects land-use / land-cover change from a series of historical maps and reports how far the projection can be trusted. Quantities come from a continuous-time Markov chain whose exit rates depend on the predictors, locations from a conditional random forest, and a linear program allocates the change. A built-in rolling-origin check compares the model with three null models, and every projection carries empirical 50% and 90% uncertainty bands. Available as a QGIS plugin (QGIS 3.28 to 4.x) and as a standalone Windows program. Version 2.0 is a complete rewrite of the earlier CA-Markov plugin.",
+  "license": "MIT",
+  "keywords": ["land use", "land cover", "land change modelling", "continuous-time Markov chain", "random forest", "model validation", "uncertainty", "QGIS"]
+}

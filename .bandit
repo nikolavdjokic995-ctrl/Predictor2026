@@ -1,0 +1,4 @@
+[bandit]
+# B608 (SQL built from strings): only in core/prediktor_core/execution/export_recovery.py, where the table name is the
+# module constant TABLE and every value is passed as a ? parameter to SQLite; no user input reaches the SQL text.
+skips = B608

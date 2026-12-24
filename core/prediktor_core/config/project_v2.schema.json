@@ -1,0 +1,404 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Predictor2026 M1.1 project configuration (development)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "methodology_version",
+    "project",
+    "historical_lulc",
+    "predictors",
+    "constraints",
+    "prediction",
+    "model_profile",
+    "execution",
+    "workflow",
+    "sensitivity"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "methodology_version": {
+      "const": "1.1"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "output_directory"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "output_directory": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "historical_lulc": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/datedRaster"
+      }
+    },
+    "predictors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/predictor"
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "restriction_areas",
+        "transition_rules"
+      ],
+      "properties": {
+        "restriction_areas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "scope"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/text"
+              },
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "scope": {
+                "enum": [
+                  "raster",
+                  "domain"
+                ]
+              },
+              "raster": {
+                "$ref": "#/$defs/raster"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "scope": {
+                      "const": "raster"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "raster"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "required": [
+                      "raster"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "transition_rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "area_id",
+              "from",
+              "to"
+            ],
+            "properties": {
+              "area_id": {
+                "$ref": "#/$defs/text"
+              },
+              "from": {
+                "$ref": "#/$defs/classSelector"
+              },
+              "to": {
+                "$ref": "#/$defs/classSelector"
+              }
+            }
+          }
+        }
+      }
+    },
+    "prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_years"
+      ],
+      "properties": {
+        "target_years": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/year"
+          }
+        }
+      }
+    },
+    "model_profile": {
+      "const": "reference_v1"
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workers"
+      ],
+      "properties": {
+        "workers": {
+          "const": "auto"
+        }
+      }
+    },
+    "workflow": {
+      "enum": [
+        "all",
+        "validation",
+        "final"
+      ]
+    },
+    "sensitivity": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "predictor",
+          "temporal",
+          "spatial"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "code": {
+      "type": "integer",
+      "minimum": -9223372036854775808,
+      "maximum": 9223372036854775807
+    },
+    "raster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/text"
+        },
+        "band": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "datedRaster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "year"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/text"
+        },
+        "band": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "year": {
+          "$ref": "#/$defs/year"
+        },
+        "available_year": {
+          "$ref": "#/$defs/year"
+        }
+      }
+    },
+    "predictor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "temporal"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/text"
+        },
+        "kind": {
+          "enum": [
+            "continuous",
+            "categorical"
+          ]
+        },
+        "temporal": {
+          "enum": [
+            "static",
+            "dynamic"
+          ]
+        },
+        "raster": {
+          "$ref": "#/$defs/raster"
+        },
+        "available_year": {
+          "$ref": "#/$defs/year"
+        },
+        "units": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "observations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/datedRaster"
+          }
+        },
+        "historical_links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lulc_year",
+              "observation_year"
+            ],
+            "properties": {
+              "lulc_year": {
+                "$ref": "#/$defs/year"
+              },
+              "observation_year": {
+                "$ref": "#/$defs/year"
+              }
+            }
+          }
+        },
+        "future_projections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "target_year",
+              "available_year",
+              "raster"
+            ],
+            "properties": {
+              "target_year": {
+                "$ref": "#/$defs/year"
+              },
+              "available_year": {
+                "$ref": "#/$defs/year"
+              },
+              "raster": {
+                "$ref": "#/$defs/raster"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "temporal": {
+                "const": "static"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "raster"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "observations"
+                  ]
+                },
+                {
+                  "required": [
+                    "historical_links"
+                  ]
+                },
+                {
+                  "required": [
+                    "future_projections"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "observations"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "raster"
+                  ]
+                },
+                {
+                  "required": [
+                    "available_year"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "classSelector": {
+      "oneOf": [
+        {
+          "const": "all"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/code"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,59 +1,52 @@
-# Predictor2026 – QGIS Plugin for LULC Change Prediction
+# Predictor2026
 
-Predictor2026 is a QGIS plugin for Land Use / Land Cover (LULC) change prediction based on a transparent hybrid modeling workflow.
+**Land-use and land-cover change prediction with a built-in model check** — a QGIS plugin (QGIS 3.28 – 4.x) and a standalone Windows program.
 
-## Core modeling approach
-The plugin combines:
-- Markov chains for transition quantities and temporal dynamics
-- Random Forest for suitability estimation when supported in the local Python environment
-- Cellular Automata neighborhood effects for spatial allocation
-- Scenario-based transition multipliers for controlled future simulations
+Predictor2026 projects land-use / land-cover (LULC) change from a series of historical maps and tells you how far the projection can be trusted:
 
-## Main capabilities
-- Multi-period TRAIN and VALIDATION workflow
-- Editable transition definitions
-- Scenario-based simulation (BAU, Depopulation, Urban expansion, and custom scenarios)
-- Transition matrix preview
-- Custom target years
-- Automatic raster alignment when needed
-- Baseline validation with confusion matrix, Overall Accuracy, Kappa, macro precision, and macro recall
-- Change raster and confidence raster export
-- Feature importance export when Random Forest is available
-- Run log and structured output reports
+- **How much changes:** a continuous-time Markov chain (any horizon, equal or unequal map intervals) whose exit rates depend on your predictors and on the land-cover pattern.
+- **Where it changes:** a conditional random forest (one forest per origin class, your predictors plus the 3×3 neighbourhood).
+- **Allocation:** a linear program that places the expected change on the most suitable cells, respecting transition rules and restriction areas.
+- **Model check on your own history:** rolling-origin hindcast with frozen predictions, compared with three null models (no change, random location, distance). Reported: Figure of Merit and its components, change AUC, quantity and allocation disagreement, predicted/observed change, and — for comparison with other studies — overall accuracy, kappa and Kappa Simulation.
+- **Uncertainty:** empirical 50 % and 90 % bands for every class area and for the total change.
+- **Sensitivity analysis (optional):** leave one predictor or one calibration map out.
 
-## Typical workflow
-1. Select project metadata and boundary.
-2. Add historical LULC periods and assign TRAIN / VALIDATION roles.
-3. Add predictor rasters.
-4. Define allowed transitions.
-5. Select and adjust scenarios.
-6. Add one or more target years.
-7. Validate configuration.
-8. Run prediction and review outputs.
+Version 2.0 is a complete rewrite of the earlier CA-Markov plugin (1.0.0 / 10.7).
 
-## Output files
-Depending on the selected options and available dependencies, the plugin can export:
-- predicted LULC raster(s)
-- change raster(s)
-- confidence raster(s)
-- confusion matrix CSV
-- validation report JSON
-- feature importance JSON
-- run report JSON
-- run log TXT
+## Download
 
-## Installation
-1. Open QGIS.
-2. Go to **Plugins → Manage and Install Plugins**.
-3. Choose **Install from ZIP**.
-4. Select the Predictor2026 ZIP package.
-5. Enable the plugin.
+| What | File (GitHub release v2.0) | Use |
+|---|---|---|
+| QGIS plugin | install from QGIS: *Plugins → Manage and Install Plugins → Predictor2026* | On Windows, tab *1 · Setup* installs the computation runtime once (≈98 MB). |
+| QGIS plugin, offline | `Predictor2026_2.0_full_windows.zip` | *Plugins → Install from ZIP*; the runtime is included. |
+| Standalone program (Windows) | `Predictor2026_2.0_windows.zip` | Unpack and start `Predictor2026.exe`; no QGIS, no installation. |
+| Runtime only | `Predictor2026_runtime_win64_2.0.zip` | For *Setup → Install from downloaded file…* without internet in QGIS. |
 
-## Notes
-- Validation is performed only for the baseline model, not per future scenario.
-- Scenario strength is controlled explicitly through transition multipliers.
-- Random Forest functionality depends on local availability of required Python packages.
+**Standalone program:** unpack into a short folder (for example `C:\Predictor2026`); Windows limits path length. The program is not code-signed, so Windows SmartScreen may warn on first start: choose *More info → Run anyway* (or *Properties → Unblock* on the zip before unpacking). A Microsoft Store version, signed by Microsoft, is in certification.
 
-## Contact
-**Nikola V. Djokic**  
-Email: **nikolavdjokic995@gmail.com**
+SHA-256 checksums: `SHA256SUMS.txt` in the release. Linux / macOS: create a Python 3.13 environment from `runtime/requirements-m14-sk191.txt` and select its python in *1 · Setup*.
+
+## Documentation
+
+- [User guide](USER_GUIDE.md) — workflow and how to read the results
+- [Methodology](METHODOLOGY.md) — model, calibration rules, model check, uncertainty bands, validation summary
+
+## Reproducibility
+
+All computation runs outside QGIS in a validated Python 3.13.17 runtime with pinned packages (NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.9.1, rasterio 1.5.0 / GDAL 3.12.1). Windows and Linux runs are bit-identical; `tools/regression_check.py` (`tools/Proveri_reprodukciju.bat` on Windows) compares a run of the Toplica example with the validated reference. Every run writes `run_configuration.json` with the versions, constants and the SHA-256 of every input.
+
+## Repository layout
+
+- plugin source at the top level (identical to the QGIS repository package); computation core in `core/`
+- `standalone/` — starter and window code of the standalone Windows program
+- `dev/` — scripts that build the portable runtime and the release files
+
+## Citation
+
+See [CITATION.cff](CITATION.cff); releases are archived on Zenodo.
+
+## Licence
+
+MIT (see [LICENSE](LICENSE)). The Windows runtime and the standalone program include third-party components under their own licences (listed in the packages).
+
+Contact: Nikola V. Djokic — nikolavdjokic995@gmail.com — issues: https://github.com/nikolavdjokic995-ctrl/Predictor2026/issues
