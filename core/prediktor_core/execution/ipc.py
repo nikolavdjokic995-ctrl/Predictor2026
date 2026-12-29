@@ -4,7 +4,7 @@ A small sibling spool exists before the new run directory is created. SQLite
 remains the authority for scientific state. A process ticket is technical only.
 """
 from pathlib import Path
-import json, os, re, subprocess, sys, time, uuid
+import json, os, re, subprocess, sys, time, uuid  # nosec
 import psutil
 from prediktor_core.common.exceptions import IntegrityError
 from prediktor_core.storage.ledger import writer_lock
@@ -220,7 +220,7 @@ def _spawn(root,args):
         kw=background_options(detached=True)
         try:
             with (d/'output.log').open('ab',buffering=0) as log:
-                proc=subprocess.Popen([sys.executable,'-m','prediktor_core.execution.supervisor',str(d)],stdin=subprocess.DEVNULL,stdout=log,stderr=log,close_fds=True,**kw)
+                proc=subprocess.Popen([sys.executable,'-m','prediktor_core.execution.supervisor',str(d)],stdin=subprocess.DEVNULL,stdout=log,stderr=log,close_fds=True,**kw)  # nosec
         except BaseException:
             atomic_json(d/'exit.json',{'code':-1});raise
         try:

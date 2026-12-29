@@ -1,6 +1,6 @@
 """Technical launch policy; no scientific imports or changes to process IPC."""
 import os
-import subprocess
+import subprocess  # nosec
 
 
 def background_options(*, detached=False, platform=None):

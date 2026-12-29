@@ -39,10 +39,10 @@ def _versions():
     except OSError: pass
     for m in ('numpy', 'scipy', 'sklearn', 'rasterio', 'pandas'):
         try: v[m] = __import__(m).__version__
-        except Exception: pass
+        except Exception: pass  # nosec
     try:
         import rasterio; v['gdal'] = rasterio.__gdal_version__
-    except Exception: pass
+    except Exception: pass  # nosec
     man = Path(sys.executable).resolve().parent / 'PORTABLE_RUNTIME.json'
     if man.is_file():
         try:

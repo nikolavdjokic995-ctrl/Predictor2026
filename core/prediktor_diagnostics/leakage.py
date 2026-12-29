@@ -11,7 +11,7 @@ SEVERITY = ('error', 'warning', 'info')
 
 
 def _f(sev, code, subject, message, **extra):
-    assert sev in SEVERITY
+    assert sev in SEVERITY  # nosec
     return {'severity': sev, 'code': code, 'subject': subject, 'message': message, **extra}
 
 

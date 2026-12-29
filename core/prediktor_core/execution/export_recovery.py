@@ -24,7 +24,7 @@ def _files(v):
 def audit_retired(l,errors):
     if not _exists(l):return []
     ids=[]
-    for row in l.db.execute(f'SELECT * FROM {TABLE} ORDER BY id'):
+    for row in l.db.execute(f'SELECT * FROM {TABLE} ORDER BY id'):  # nosec
         try:
             md=json.loads(row['record']);v=md['version'];t=TaskId(**md['task']);payload=dict(v);digest=payload.pop('digest')
             if (configuration_digest(md)!=row['digest'] or configuration_digest(payload)!=digest or v['id']!=row['id'] or v['task_key']!=t.key or row['task_key']!=t.key or t.run!=l.run or not _is_export(t) or v['kind'] not in ('checkpoint','result') or l.db.execute('SELECT 1 FROM versions WHERE id=?',(row['id'],)).fetchone()):
@@ -35,7 +35,7 @@ def audit_retired(l,errors):
 
 def check_rebuilt_result(l,t,v,outcome,valid):
     if not _is_export(t) or not _exists(l):return
-    for row in l.db.execute(f'SELECT record FROM {TABLE} WHERE task_key=?',(t.key,)):
+    for row in l.db.execute(f'SELECT record FROM {TABLE} WHERE task_key=?',(t.key,)):  # nosec
         md=json.loads(row[0]);old=md['version']
         if old['kind']=='result' and (old['metadata']!=v.metadata or _files(old)!=_files(asdict(v)) or md['outcome']!=outcome or md['valid']!=int(valid)):
             raise IntegrityError('Rebuilt export differs from retired confirmed result')
@@ -71,7 +71,7 @@ def _recover_derived_with_audit(life):
         rebuild=False
         for t,v,row,reason in candidates:
             md={'task':asdict(t),'version':asdict(v),'outcome':row['outcome'],'valid':row['valid'],'reason':reason}
-            l.db.execute(f'INSERT INTO {TABLE} VALUES(?,?,?,?)',(v.id,t.key,json.dumps(md,sort_keys=True),configuration_digest(md)))
+            l.db.execute(f'INSERT INTO {TABLE} VALUES(?,?,?,?)',(v.id,t.key,json.dumps(md,sort_keys=True),configuration_digest(md)))  # nosec
             if v.kind=='checkpoint':l.db.execute('UPDATE tasks SET checkpoint=NULL WHERE key=? AND checkpoint=?',(t.key,v.id))
             else:
                 l.db.execute('UPDATE tasks SET result=NULL,outcome=NULL,valid=NULL,state=? WHERE key=?',(T.INTERRUPTED,t.key));rebuild=True

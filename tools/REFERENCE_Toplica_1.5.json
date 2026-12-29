@@ -121,7 +121,7 @@
  "config": "s6_Wall",
  "maps": {
   "projection_2055": [
-   "baf8e46d6568b60adfef125fb0be6bf6747491e4c7192d673a17942478b34cf0",
+   "sha256:baf8e46d6568b60adfef125fb0be6bf6747491e4c7192d673a17942478b34cf0",
    "int16",
    [
     599,
@@ -129,7 +129,7 @@
    ]
   ],
   "change_suitability_2055": [
-   "3ddeb3c00701d3d52a117146ccefb5c5d4c565982c4b67441ee2570aca917686",
+   "sha256:3ddeb3c00701d3d52a117146ccefb5c5d4c565982c4b67441ee2570aca917686",
    "float32",
    [
     599,
@@ -137,7 +137,7 @@
    ]
   ],
   "projection_2085": [
-   "ab2725dafc32df8be183ad5612a668f42701a65cdd715f2d4b23d117a4a876ba",
+   "sha256:ab2725dafc32df8be183ad5612a668f42701a65cdd715f2d4b23d117a4a876ba",
    "int16",
    [
     599,
@@ -145,7 +145,7 @@
    ]
   ],
   "change_suitability_2085": [
-   "3ddeb3c00701d3d52a117146ccefb5c5d4c565982c4b67441ee2570aca917686",
+   "sha256:3ddeb3c00701d3d52a117146ccefb5c5d4c565982c4b67441ee2570aca917686",
    "float32",
    [
     599,

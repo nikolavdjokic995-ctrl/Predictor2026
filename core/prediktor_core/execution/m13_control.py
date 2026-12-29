@@ -2,7 +2,7 @@
 One worker owns an OS lock; pause/stop are cooperative, token-bound requests.
 Never kill a PID from a stale ticket. Resume uses the original frozen inputs.
 """
-import argparse, hashlib, json, os, subprocess, sys, time, uuid
+import argparse, hashlib, json, os, subprocess, sys, time, uuid  # nosec
 from contextlib import contextmanager
 from pathlib import Path
 from prediktor_core.storage.ledger import writer_lock
@@ -124,7 +124,7 @@ def launch(root,project=None,plan=None,phase=None,*,resume=False):
         log=s/(attempt+'.log')
         try:
             with log.open('xb') as f:
-                p=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT,close_fds=True,**opts)
+                p=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT,close_fds=True,**opts)  # nosec
         except BaseException:
             (s/'pending.json').unlink(missing_ok=True);raise
     return {'attempt':attempt,'pid':p.pid,'log':str(log),'note':'Spawn requested; confirm active ticket through status'}

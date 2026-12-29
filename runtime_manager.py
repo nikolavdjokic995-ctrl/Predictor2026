@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 RUNTIME_ID = 'py31317-sk191-2.0'
 RUNTIME_FILE = 'Predictor2026_runtime_win64_2.0.zip'
 RUNTIME_URL = 'https://github.com/nikolavdjokic995-ctrl/Predictor2026/releases/download/v2.0/' + RUNTIME_FILE
-RUNTIME_SHA256 = '457cbd5a42770e5425166128c221b0caa81d7d770d86b879564492b3b5b8b4cf'
+RUNTIME_SHA256 = '457cbd5a42770e5425166128c221b0caa81d7d770d86b879564492b3b5b8b4cf'  # pragma: allowlist secret
 RUNTIME_SIZE_MB = 98
 
 

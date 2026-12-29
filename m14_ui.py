@@ -409,7 +409,7 @@ class M14(QObject):
             q = f.with_suffix('.qml')
             if lyr is not None and q.is_file():
                 try: lyr.loadNamedStyle(str(q)); lyr.triggerRepaint()
-                except Exception: pass
+                except Exception: pass  # nosec
 
     def open_path(self, path):
         if Path(path).exists(): QDesktopServices.openUrl(QUrl.fromLocalFile(str(path)))

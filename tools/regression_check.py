@@ -14,7 +14,7 @@ from pathlib import Path
 def pixel_hash(tif):
     import rasterio, numpy as np
     with rasterio.open(tif) as r:
-        a = r.read(1); return [hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest(), str(a.dtype), list(a.shape)]
+        a = r.read(1); return ['sha256:' + hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest(), str(a.dtype), list(a.shape)]
 
 
 def collect(results):

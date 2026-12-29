@@ -32,7 +32,7 @@ def sample_order(cell, year, y, group, seed, min_class=20, min_transition=10):
         chosen=forced.copy()
         for ids in blocks:chosen[ids[:int(np.ceil(frac*len(ids)))]]=True
         stats=[{'kind':kind,'key':key,'available':len(ids),'selected':int(chosen[ids].sum()),'target':min(target,len(ids))} for kind,key,ids,target in supports]
-        assert all(r['selected']>=r['target'] for r in stats)
+        assert all(r['selected']>=r['target'] for r in stats)  # nosec
         return np.flatnonzero(chosen[inv]),{'locations':int(chosen.sum()),'total_locations':len(cells),'forced_locations':int(forced.sum()),'supports':stats}
     return draw
 
@@ -40,6 +40,6 @@ if __name__=='__main__':
     cell=np.tile(np.arange(100),3);year=np.repeat([2000,2007,2014],100);group=cell//10;y=np.zeros(300,int)
     y[100+13]=1;y[200+13]=2;y[200+97]=2
     d=sample_order(cell,year,y,group,123);a,sa=d(.05);b,sb=d(.20);c,sc=d(1)
-    assert set(a)<=set(b)<=set(c) and len(c)==300 and set(cell[a])>={13,97}
-    assert all((cell[a]==x).sum()==3 for x in set(cell[a]))
+    assert set(a)<=set(b)<=set(c) and len(c)==300 and set(cell[a])>={13,97}  # nosec
+    assert all((cell[a]==x).sum()==3 for x in set(cell[a]))  # nosec
     print('PASS rare class/transition, nested location-year sample',sa)

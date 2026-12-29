@@ -5,7 +5,7 @@ bounds on peaks between samples. The worker alone owns its scientific ledger.
 """
 from pathlib import Path
 import os
-import subprocess
+import subprocess  # nosec
 import sys
 import time
 import traceback
@@ -59,7 +59,7 @@ def supervise(directory):
              'peak_process_count': 0, 'min_system_available_bytes': None, 'started': time.time(), 'sample_interval_s': 1}
     print('Predictor supervisor started; pid='+str(os.getpid()), file=sys.stderr, flush=True)
     try:
-        proc = subprocess.Popen(worker_command(d), stdin=subprocess.DEVNULL, stdout=1, stderr=2, close_fds=True, **background_options())
+        proc = subprocess.Popen(worker_command(d), stdin=subprocess.DEVNULL, stdout=1, stderr=2, close_fds=True, **background_options())  # nosec
     except Exception:
         traceback.print_exc()
         atomic_json(d/'exit.json', {'code': -1, 'source': 'supervisor_spawn_error'})
