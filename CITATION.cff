@@ -4,6 +4,14 @@ title: "Predictor2026: land-use and land-cover change prediction with a built-in
 version: "2.0"
 date-released: 2026-12-24
 license: MIT
+doi: "10.5281/zenodo.19696667"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.19696667"
+    description: "Concept DOI, all versions (resolves to the latest)"
+  - type: doi
+    value: "10.5281/zenodo.25750533"
+    description: "Version 2.0"
 repository-code: "https://github.com/nikolavdjokic995-ctrl/Predictor2026"
 type: software
 authors:

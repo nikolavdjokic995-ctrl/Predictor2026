@@ -1,5 +1,7 @@
 # Predictor2026
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19696667.svg)](https://doi.org/10.5281/zenodo.19696667)
+
 **Land-use and land-cover change prediction with a built-in model check** — a QGIS plugin (QGIS 3.28 – 4.x) and a standalone Windows program.
 
 Predictor2026 projects land-use / land-cover (LULC) change from a series of historical maps and tells you how far the projection can be trusted:
@@ -43,7 +45,7 @@ All computation runs outside QGIS in a validated Python 3.13.17 runtime with pin
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff); releases are archived on Zenodo.
+See [CITATION.cff](CITATION.cff). Releases are archived on Zenodo: [10.5281/zenodo.19696667](https://doi.org/10.5281/zenodo.19696667) (all versions, resolves to the latest); version 2.0: [10.5281/zenodo.25750533](https://doi.org/10.5281/zenodo.25750533).
 
 ## Licence
 
