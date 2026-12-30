@@ -22,9 +22,10 @@ Version 2.0 is a complete rewrite of the earlier CA-Markov plugin (1.0.0 / 10.7)
 | QGIS plugin | install from QGIS: *Plugins → Manage and Install Plugins → Predictor2026* | On Windows, tab *1 · Setup* installs the computation runtime once (≈98 MB). |
 | QGIS plugin, offline | `Predictor2026_2.0_full_windows.zip` | *Plugins → Install from ZIP*; the runtime is included. |
 | Standalone program (Windows) | `Predictor2026_2.0_windows.zip` | Unpack and start `Predictor2026.exe`; no QGIS, no installation. |
+| Standalone program (Microsoft Store) | [apps.microsoft.com/detail/9NG2Q7QVRGC1](https://apps.microsoft.com/detail/9NG2Q7QVRGC1) | Same program, signed by Microsoft; installs and updates through the Store, without the SmartScreen warning. |
 | Runtime only | `Predictor2026_runtime_win64_2.0.zip` | For *Setup → Install from downloaded file…* without internet in QGIS. |
 
-**Standalone program:** unpack into a short folder (for example `C:\Predictor2026`); Windows limits path length. The program is not code-signed, so Windows SmartScreen may warn on first start: choose *More info → Run anyway* (or *Properties → Unblock* on the zip before unpacking). A Microsoft Store version, signed by Microsoft, is in certification.
+**Standalone program:** unpack into a short folder (for example `C:\Predictor2026`); Windows limits path length. The program is not code-signed, so Windows SmartScreen may warn on first start: choose *More info → Run anyway* (or *Properties → Unblock* on the zip before unpacking). The [Microsoft Store version](https://apps.microsoft.com/detail/9NG2Q7QVRGC1) is signed by Microsoft and avoids this warning.
 
 SHA-256 checksums: `SHA256SUMS.txt` in the release. Linux / macOS: create a Python 3.13 environment from `runtime/requirements-m14-sk191.txt` and select its python in *1 · Setup*.
 
